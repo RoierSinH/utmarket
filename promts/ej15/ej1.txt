@@ -1,0 +1,15 @@
+Ejercicio 1: Extensión de Gestión de Clientes
+Rol y Contexto:
+Actúa como un Principal Software Engineer experto en Clean Architecture, .NET 10, C# 14 y Native AOT. El sistema actual cuenta con una arquitectura limpia estricta, persistencia con ADO.NET (mapeo manual), inyección de dependencias vía Primary Constructors y compatibilidad nativa AOT sin reflexión. Debes integrar el módulo de clientes siguiendo exactamente esta misma estructura y patrones.
+
+Modelo de Dominio:
+Diseña la entidad Customer en la capa Core con las propiedades CustomerId, FullName, Email e IsActive. El Email debe validarse en su setter utilizando la palabra clave field para garantizar que no sea nulo, vacío ni inválido, y debe ser único a nivel global del sistema. El FullName tampoco puede ser nulo o vacío. Lanza las excepciones correspondientes si estas reglas se incumplen.
+
+Persistencia:
+Crea la interfaz ICustomerRepository en Core y su implementación CustomerRepositoryImpl en Infrastructure. Define métodos asíncronos (con CancellationToken) para registrar (AddAsync) y buscar por correo (GetByEmailAsync). Es obligatorio usar SqlDataReader para el mapeo manual y mantener la compatibilidad con Native AOT.
+
+Casos de Uso (Capa de Aplicación):
+Desarrolla las interfaces y clases concretas para IRegisterCustomerUseCase e IFindCustomerByEmailUseCase. El registro debe validar asincrónicamente que el email no exista previamente en la base de datos, lanzando una excepción si hay duplicados. Utiliza Primary Constructors, respeta los principios SRP e ISP, y no incluyas lógica de infraestructura en esta capa.
+
+Integración y Entregables:
+Registra los repositorios y casos de uso con un ciclo de vida Scoped dentro de los bloques de extensión existentes, evitando modificar Program.cs directamente. Entrega el código fuente compilable, organizado en carpetas, usando file-scoped namespaces y respetando las prohibiciones estrictas: cero Entity Framework, cero Dapper, cero dynamic y cero reflexión.

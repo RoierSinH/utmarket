@@ -1,0 +1,12 @@
+Ejercicio 2: Sistema de Alertas de Inventario Crítico
+Rol y Contexto:
+Mantén el rol de Principal Software Engineer especializado en .NET 10, C# 14 y optimización Native AOT. El sistema opera bajo Clean Architecture con cuatro capas, usando enumeradores, literales de cadena crudos (Raw String Literals) y evitando la generación de código en tiempo de ejecución. Tu objetivo es crear una funcionalidad para identificar productos que están por agotarse y así evitar pérdidas de ventas.
+
+Requisitos Funcionales y Reglas de Negocio:
+Implementa el contrato ILowStockAlertUseCase (en Core) y LowStockAlertUseCaseImpl (en Application) que retorne un IAsyncEnumerable<Product>. El método debe recibir un umbral de inventario (threshold), el cual no puede ser negativo; si lo es, lanza una ArgumentOutOfRangeException. El filtrado de datos debe ejecutarse directamente en SQL.
+
+Persistencia y Restricciones de Memoria:
+Agrega el método GetLowStockAsync en IProductRepository para manejar la consulta asíncrona. Es crucial utilizar yield return para mantener el streaming de datos. Está estrictamente prohibido materializar la colección en memoria usando .ToList() antes de filtrar, así como cargar todos los productos de golpe. Asegura que la conexión y el SqlDataReader queden abiertos durante la enumeración.
+
+Integración y Entregables:
+Integra la solución mediante inyección de dependencias con Primary Constructors sin alterar SqlConnectionFactory. Entrega el código organizado por carpetas, listo para compilar, sin dependencias externas nuevas y 100% compatible con Native AOT.

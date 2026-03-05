@@ -1,0 +1,15 @@
+Ejercicio 3: Historial de Ventas por Rango de Fechas
+Rol y Contexto:
+Continúa operando como Principal Software Engineer bajo las estrictas directrices de Clean Architecture, Native AOT y ADO.NET manual en .NET 10. Debes integrar una función de consulta histórica de ventas directamente en la capa de presentación interactiva (consola).
+
+Requisitos Funcionales y Reglas de Negocio:
+Añade la opción "Consultar ventas por fecha" en el menú principal de Program.cs. Solicita al usuario una "Fecha de Inicio" y "Fecha de Fin", validándolas obligatoriamente con DateTime.TryParse. La fecha inicial no puede superar a la final. Si el usuario ingresa un formato inválido, notifica el error y regresa al menú principal sin que la aplicación colapse.
+
+Orquestación y Renderizado:
+Empaqueta las fechas válidas en un objeto SaleFilter existente. Consume IFetchSalesByFilterUseCase y procesa los resultados mediante un await foreach, imprimiendo directamente en la consola una tabla con el Folio, Fecha y Monto Total.
+
+Restricciones Arquitectónicas (Ciclo de Vida):
+Dado que la aplicación corre en un bucle infinito de consola, está terminantemente prohibido inyectar el caso de uso como Singleton. Debes crear un IServiceScope manual (provider.CreateScope()) de forma exclusiva para la ejecución de esta consulta, asegurando su liberación al finalizar.
+
+Integración y Entregables:
+Entrega únicamente el código exacto para ser insertado o modificado en Program.cs. No generes las implementaciones de los casos de uso ni redefinas SaleFilter, asumiendo que ya existen en el dominio. Respeta todas las convenciones en inglés y las restricciones de compilación estática.

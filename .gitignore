@@ -1,0 +1,29 @@
+# .gitignore for .NET (C#)
+
+# Build outputs
+bin/
+obj/
+
+# User-specific files
+*.user
+*.userosscache
+*.sln.docstates
+.vs/
+
+# Secrets and configuration
+appsettings.Development.json
+*.usersecrets
+.env
+
+# SQL Server and DB files
+*.mdf
+*.ldf
+*.ndf
+
+# NuGet and Packages
+*.nupkg
+packages/
+
+# Temporary files
+*.tmp
+*.log
